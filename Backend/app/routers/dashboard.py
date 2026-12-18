@@ -67,7 +67,7 @@ async def getStock(db:Session=Depends(get_db),currentUser:models.User=Depends(se
                     .join(models.Category,models.Category.id==models.Item.category_id)
                     .filter(models.InventoryStock.store_id==currentUser.store_id)
                     .group_by(models.Item.id,models.Item.name,models.Category.name)
-                    .having(func.sum(models.InventoryStock.quantity)<=10)
+                    .having(func.sum(models.InventoryStock.quantity)<10)
                     .all()
                     )
     return[
